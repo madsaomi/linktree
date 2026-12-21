@@ -645,7 +645,11 @@
     }
 
     function encodeAttr(str) {
-        return str.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        var s = String(str || '').trim();
+        if (s && !/^(https?:\/\/|mailto:|tel:|\/|#|\?)/i.test(s)) {
+            return '#';
+        }
+        return s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
     // Theme
